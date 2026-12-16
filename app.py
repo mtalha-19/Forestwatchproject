@@ -1,5 +1,7 @@
 """ForestWatch dashboard. Run: python -m streamlit run app.py"""
 from datetime import date, timedelta
+from src.visualization import charts
+from src.ml.model_ui import render_model_tab
 
 import pandas as pd
 import streamlit as st
@@ -136,8 +138,8 @@ chosen_classes = st.sidebar.multiselect(
 st.sidebar.caption("Date range and confidence apply to the Fire activity tab. "
                    "Rows with missing confidence are always included.")
 
-tab_over, tab_fire, tab_loss, tab_quality, tab_method = st.tabs(
-    ["Overview", "Fire activity", "Forest loss", "Data quality", "Methodology and limits"])
+tab_over, tab_fire, tab_loss, tab_quality, tab_method, tab_model = st.tabs(
+    ["Overview", "Fire activity", "Forest loss", "Data quality", "Methodology and limits", "Model"])
 
 # ---------------- Overview ----------------
 with tab_over:
@@ -254,3 +256,6 @@ with tab_method:
             st.write("Clouds, smoke and overpass timing cause missed detections. Times are UTC. "
                      "The fire table has no country column, so fire filters use date and "
                      "confidence only.")
+            # ---------------- Model ----------------
+with tab_model:
+    render_model_tab()
